@@ -14,7 +14,7 @@
         "prod": "run-s  prod:css prod:11ty",
         "prod:css": "postcss assets/css/index.css -m -o _site/assets/css/main.css",
         "prod:11ty": "eleventy",
-        "build": "run-s prod",
+        "build": "run-s dev:clean prod",
         "deploy": "wrangler deploy"
     },
     "repository": {
@@ -30,8 +30,6 @@
     "homepage": " https://github.com/Web-Janitor-Consulting/WJC#readme",
     "devDependencies": {
         "@11ty/eleventy": "^3.1.2",
-        "mimetext": "^3.0.16",
-        "wrangler": "^4.0.0",
         "@11ty/eleventy-fetch": "^5.1.0",
         "@11ty/eleventy-img": "^6.0.4",
         "@11ty/eleventy-navigation": "^1.0.4",
@@ -49,7 +47,8 @@
         "postcss-custom-properties": "^14.0.6",
         "postcss-import": "^16.1.1",
         "postcss-nested": "^7.0.2",
-        "postcss-preset-env": "^10.3.1"
+        "postcss-preset-env": "^10.3.1",
+        "wrangler": "^4.0.0"
     },
     "dependencies": {
         "eleventy-xml-plugin": "^0.1.0"

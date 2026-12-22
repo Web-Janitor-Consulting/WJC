@@ -15,6 +15,7 @@ export default function(eleventyConfig) {
     eleventyConfig.addPassthroughCopy("assets/img/paint");
     eleventyConfig.addPassthroughCopy("assets/js");
     eleventyConfig.addPassthroughCopy("assets/fonts");
+    eleventyConfig.addPassthroughCopy("_headers");
 
     eleventyConfig.addPlugin(eleventyNavigationPlugin);
     eleventyConfig.addPlugin(EleventyRenderPlugin);

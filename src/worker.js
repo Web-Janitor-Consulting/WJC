@@ -1,8 +1,16 @@
-import { createMimeMessage } from "mimetext";
+const HOST = "www.webjanitor.consulting";
+const BARE = "webjanitor.consulting";
 
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
+
+        // One address for the site: https://www.
+        if (url.hostname === BARE || (url.hostname === HOST && url.protocol === "http:")) {
+            url.protocol = "https:";
+            url.hostname = HOST;
+            return Response.redirect(url.toString(), 301);
+        }
 
         if (url.pathname === "/api/contact" && request.method === "POST") {
             return handleContact(request, env);
@@ -17,52 +25,44 @@ async function handleContact(request, env) {
     try {
         data = await request.formData();
     } catch {
-        return redirectTo("/contact/?error=1");
+        return backToForm("error");
     }
 
-    // Honeypot — silently succeed if filled
+    // Honeypot: only a bot fills this in. Let it think it worked.
     if (data.get("bot-field")) {
-        return redirectTo("/contact/?sent=1");
+        return backToForm("sent");
     }
 
-    const name = (data.get("name") || "").trim();
-    const email = (data.get("email") || "").trim();
-    const message = (data.get("message") || "").trim();
+    const name = oneLine(data.get("name")).slice(0, 200);
+    const email = oneLine(data.get("email"));
+    const message = String(data.get("message") || "").trim().slice(0, 20000);
 
-    if (!name || !email || !message) {
-        return redirectTo("/contact/?error=1");
+    if (!name || !message || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
+        return backToForm("error");
     }
 
-    // In local dev the send_email binding is unavailable — log and continue
-    if (!env.SEND_EMAIL) {
-        console.log("[contact] dev stub — would send:", { name, email, message });
-        return redirectTo("/contact/?sent=1");
-    }
-
+    // Only say it was sent if it was.
     try {
-        const msg = createMimeMessage();
-        msg.setSender({ name: "WJC Contact Form", addr: env.CONTACT_FROM });
-        msg.setRecipient(env.CONTACT_TO);
-        msg.setSubject(`New contact from ${name}`);
-        msg.addMessage({
-            contentType: "text/plain",
-            data: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        await env.EMAIL.send({
+            from: { email: env.CONTACT_FROM, name: "Web Janitor contact form" },
+            to: env.CONTACT_TO,
+            replyTo: { email, name },
+            subject: `Message from ${name}`,
+            text: `${message}\n\n${name}\n${email}`,
         });
-
-        const message_ = new EmailMessage(
-            env.CONTACT_FROM,
-            env.CONTACT_TO,
-            msg.asRaw()
-        );
-        await env.SEND_EMAIL.send(message_);
     } catch (err) {
-        console.error("[contact] send failed:", err);
-        return redirectTo("/contact/?error=1");
+        console.error("[contact] not sent:", err.code, err.message);
+        return backToForm("error");
     }
 
-    return redirectTo("/contact/?sent=1");
+    return backToForm("sent");
 }
 
-function redirectTo(path) {
-    return Response.redirect(path, 303);
+function oneLine(value) {
+    return String(value || "").replace(/\s+/g, " ").trim();
+}
+
+// contact.html shows a message for ?sent=1 and for ?error=1
+function backToForm(result) {
+    return new Response(null, { status: 303, headers: { Location: `/contact/?${result}=1` } });
 }

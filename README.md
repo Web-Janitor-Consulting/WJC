@@ -11,8 +11,8 @@ npm run dev        # Wrangler serves http://localhost:8787 with live reload
                    # Eleventy + PostCSS rebuild _site/ on file changes
 ```
 
-The `send_email` binding is unavailable in local dev — contact form submissions
-are logged to the console and redirected to `/contact/?sent=1` without sending.
+In local dev the contact form doesn't send anything. Wrangler prints the email
+it would have sent, and the page behaves as it does live.
 
 ## Production build
 
@@ -29,17 +29,22 @@ npm run build
 npm run deploy     # wrangler deploy
 ```
 
-### First-time setup
+`npm run deploy` publishes to https://www.webjanitor.consulting. The `routes` in
+`wrangler.jsonc` are what put the Worker on the domain. To try a build first,
+`npx wrangler versions upload` gives it a preview URL and leaves the live site
+alone.
 
-Before the contact form can send email you need to:
+### Contact form
 
-1. Enable **Email Routing** on your domain in the Cloudflare dashboard.
-2. Add a **destination address** (your inbox) and click the verification link
-   Cloudflare sends.
-3. Update `wrangler.jsonc`:
-   - `send_email[0].destination_address` — the verified destination address.
-   - `vars.CONTACT_FROM` — a `something@<your-CF-domain>` address.
-   - `vars.CONTACT_TO` — the same verified destination address.
+`src/worker.js` sends the form with Cloudflare Email Service, through the
+`send_email` binding. There is no API key. The domain has to be turned on once:
+
+```sh
+npx wrangler email sending enable webjanitor.consulting
+```
+
+That adds its records under `cf-bounce.webjanitor.consulting`. The domain's own
+mail stays with Fastmail.
 
 ### Cloudflare Workers Builds (recommended CI)
 

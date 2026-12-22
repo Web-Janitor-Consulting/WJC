@@ -20,10 +20,7 @@ eleventyNavigation:
         <p>That didn’t send. Try again, or <a href="mailto:michael@webjanitor.consulting">email me</a>.</p>
     </div>
 
-    <!-- Netlify Forms — the live site still runs on Netlify; the Workers
-         /api/contact handler stays in-repo for when that migration lands. -->
-    <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"
-        action="/contact/?sent=1">
+    <form class="contact-form" method="POST" action="/api/contact">
         <p class="hidden" aria-hidden="true">
             <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
         </p>

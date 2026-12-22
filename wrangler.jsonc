@@ -3,7 +3,8 @@
     "compatibility_date": "2026-05-01",
     "compatibility_flags": ["nodejs_compat"],
 
-    // Worker entry point — handles /api/contact and falls through to static assets
+    // Worker entry point: redirects to https://www, handles /api/contact,
+    // and passes everything else to the static files
     "main": "./src/worker.js",
 
     // Static assets (Eleventy build output)
@@ -11,28 +12,33 @@
         "directory": "./_site/",
         "binding": "ASSETS",
         "not_found_handling": "404-page",
-        // Only invoke the Worker for API routes; everything else is served directly
-        "run_worker_first": ["/api/*"]
+        // The Worker sees every request, because the redirects apply to every page
+        "run_worker_first": true
     },
 
-    // Cloudflare Email Routing outbound binding — replace destination_address with
-    // a verified inbox in your Cloudflare Email Routing dashboard
-    "send_email": [
-        {
-            "name": "SEND_EMAIL",
-            "destination_address": "REPLACE_WITH_VERIFIED_DESTINATION_ADDRESS"
-        }
+    // The live domain. These sit in front of the DNS records, which still point at
+    // Netlify, so taking them out puts the old site back.
+    "routes": [
+        { "pattern": "www.webjanitor.consulting/*", "zone_name": "webjanitor.consulting" },
+        { "pattern": "webjanitor.consulting/*", "zone_name": "webjanitor.consulting" }
     ],
 
-    // Non-secret env vars — override per environment if needed
+    // The contact form sends with Cloudflare Email Service. No API key. It can only
+    // write to this one address. Fastmail still handles the domain's own mail.
+    "send_email": [
+        { "name": "EMAIL", "destination_address": "michael@webjanitor.consulting" }
+    ],
     "vars": {
-        // Must be a <something>@<your-CF-managed-domain> address
-        "CONTACT_FROM": "REPLACE_WITH_FROM_ADDRESS",
-        "CONTACT_TO": "REPLACE_WITH_TO_ADDRESS"
+        "CONTACT_FROM": "contact@webjanitor.consulting",
+        "CONTACT_TO": "michael@webjanitor.consulting"
     },
 
-    // Enable workers.dev subdomain for initial testing before custom domain
     "workers_dev": true,
+    // Per-version preview URLs (used to test `wrangler versions upload` builds)
+    "preview_urls": true,
+
+    // `wrangler dev` answers as localhost, not as the live domain
+    "dev": { "host": "localhost" },
 
     "observability": {
         "enabled": true

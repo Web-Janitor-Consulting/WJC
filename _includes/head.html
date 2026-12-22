@@ -1,10 +1,28 @@
+{% capture page_title %}{% if page.url == "/" %}{{ site.title }}{% else %}{{ title }} | {{ site.title }}{% endif %}{% endcapture %}
+{% assign page_description = description | default: meta.desc %}
+{% capture page_address %}{{ site.url }}{{ page.url }}{% endcapture %}
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ page_title | escape_once }}</title>
+	<meta name="description" content="{{ page_description | escape_once }}">
+	<meta name="author" content="{{ meta.name }}">
+	<meta name="generator" content="{{ meta.generator }}">
+	<link rel="canonical" href="{{ page_address }}">
 	<meta name="theme-color" content="#faf8f2">
 	<link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
 	<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-	{% metagen meta %}
+
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:url" content="{{ page_address }}">
+	<meta property="og:title" content="{{ page_title | escape_once }}">
+	<meta property="og:description" content="{{ page_description | escape_once }}">
+	<meta property="og:image" content="{{ meta.img }}">
+	<meta property="og:image:alt" content="{{ meta.img_alt | escape_once }}">
+	<meta name="twitter:card" content="{{ meta.twitter_card_type }}">
+	<meta name="twitter:site" content="@{{ meta.twitter_handle }}">
+	<meta name="twitter:creator" content="@{{ meta.twitter_handle }}">
 
 	<link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>

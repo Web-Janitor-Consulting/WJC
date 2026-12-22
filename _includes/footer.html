@@ -1,20 +1,6 @@
-<footer class="colophon">
-    <hr class="footer-rule" aria-hidden="true">
-
-    <div class="footer-body">
-        {% unless page.url == "/" %}
-        <div class="footer-illustration" aria-hidden="true">
-            {% include "bucket-sign.html" %}
-        </div>
-        {% endunless %}
-
-        <div class="footer-content">
-
-            <nav class="footer-nav" aria-label="Footer">
-                {{ collections.all | eleventyNavigation | eleventyNavigationToHtml }}
-            </nav>
-
-            <p class="footer-copyright">&copy; {{ "now" | date: "%Y" }} {{ site.title }}</p>
-        </div>
-    </div>
+<footer class="site-footer">
+	<p>{{ site.title }}. Tampa, Florida. &copy; {{ "now" | date: "%Y" }}</p>
+	<nav aria-label="Footer">
+		{% include "nav.html" %}
+	</nav>
 </footer>

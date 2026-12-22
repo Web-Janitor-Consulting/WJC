@@ -1,46 +1,15 @@
-/* ===================================================
-   Self-hosted Google Fonts
-   Inter (body) + DM Sans (headings)
-   =================================================== */
-
-/* --- Inter — individual weight files --- */
+/* Lettering: Routed Gothic Narrow (Darren Embry, OFL), after the Gorton
+   engraving alphabet on door plates, valve tags and old computer keys. */
 @font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400;
+  font-family: "Door Plate";
   font-display: swap;
-  src: url("/assets/fonts/inter-regular.woff2") format("woff2");
+  src: url("/assets/fonts/routed-gothic-narrow.woff2") format("woff2");
 }
 
+/* Text: National Park (OFL), drawn from routed park signs. */
 @font-face {
-  font-family: "Inter";
-  font-style: normal;
+  font-family: "Park";
   font-weight: 500;
   font-display: swap;
-  src: url("/assets/fonts/inter-medium.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/inter-semibold.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/inter-bold.woff2") format("woff2");
-}
-
-/* --- DM Sans — variable font (400–700) --- */
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/assets/fonts/dm-sans-latin.woff2") format("woff2");
+  src: url("/assets/fonts/national-park-medium.woff2") format("woff2");
 }

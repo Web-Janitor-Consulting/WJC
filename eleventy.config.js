@@ -11,6 +11,9 @@ export default function(eleventyConfig) {
     eleventyConfig.addPassthroughCopy("assets/img/favicon.ico");
     eleventyConfig.addPassthroughCopy("assets/img/apple-touch-icon.png");
     eleventyConfig.addPassthroughCopy("assets/img/social.jpg");
+    eleventyConfig.addPassthroughCopy("assets/img/bucket-sign.svg");
+    eleventyConfig.addPassthroughCopy("assets/img/paint");
+    eleventyConfig.addPassthroughCopy("assets/js");
     eleventyConfig.addPassthroughCopy("assets/fonts");
 
     eleventyConfig.addPlugin(eleventyNavigationPlugin);

@@ -1,0 +1,424 @@
+/* ---------- the lobby ----------
+   Laid out on the artist's canvas: --u is one unit of the 3333-wide drawing. */
+.lobby {
+  --w: min(100cqw, 1800px);
+  --u: calc(var(--w) / 3333);
+  --x: calc(50cqw - var(--w) / 2);
+  --top: calc(100% - var(--u) * 3040); /* where the drawing starts */
+  position: relative;
+  overflow: clip;
+  height: calc(var(--u) * 3040);
+  background: linear-gradient(
+    #c5dfc6 0 calc(var(--top) + var(--u) * 1300),
+    var(--ink) 0 calc(var(--top) + var(--u) * 1300 + var(--line) * 0.7),
+    #2f7f6b 0 calc(var(--top) + var(--u) * 1960),
+    var(--ink) 0 calc(var(--top) + var(--u) * 1960 + var(--line) * 2),
+    #8cc3a6 0
+  );
+
+  img {
+    position: absolute;
+    left: var(--x);
+    bottom: calc(var(--u) * 19);
+    width: var(--w);
+    height: auto;
+    background: url("/assets/img/paint/sign-and-bucket.svg") 0 0 / 100% 100% no-repeat; /* color goes behind the line, never on it */
+  }
+
+  div {
+    position: absolute;
+    left: calc(var(--x) + var(--u) * 1512);
+    top: calc(var(--u) * 40);
+    width: calc(var(--u) * 1560);
+    font-size: max(1rem, var(--u) * 52);
+    line-height: 1.38;
+  }
+
+  h1 {
+    font-size: calc(var(--u) * 186);
+    line-height: 1.04;
+    text-wrap: wrap;
+    --bit: 0.076em;
+  }
+
+  p {
+    width: calc(var(--u) * 1240);
+    margin: calc(var(--u) * 38) 0 0;
+  }
+
+  p + p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em 1.6em;
+  }
+}
+
+/* ---------- real talk ---------- */
+.talk {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  align-items: center;
+
+  h2 {
+    margin-bottom: 0.28em;
+    font-size: clamp(3rem, 8.4vw, 9rem);
+    --bit: 0.068em;
+  }
+
+  div p {
+    margin-bottom: 0.7em;
+    font-size: clamp(1.35rem, 1rem + 1.35vw, 2.35rem);
+    line-height: 1.32;
+  }
+
+  div p:last-child {
+    margin: 0;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.6rem;
+    align-items: center;
+    margin: 0;
+  }
+
+  figcaption {
+    font-size: clamp(0.85rem, 0.6rem + 0.6vw, 1.25rem);
+    white-space: nowrap;
+    --bit: 0.045em;
+  }
+
+  blockquote {
+    width: 100%;
+    margin: 0;
+    padding: 6.5% 6.5% 9%;
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    font: 400 1em/1.45 "Times New Roman", Times, serif;
+    rotate: -1.6deg;
+    transform-origin: 50% 0;
+    transition: rotate 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  figure:hover blockquote {
+    rotate: 0deg; /* somebody has to straighten it */
+  }
+
+  blockquote::before {
+    content: "";
+    display: block;
+    aspect-ratio: 1.12;
+    border: 1px solid #fff9;
+    background:
+      radial-gradient(circle at 50% 58%, #fff6cf 0 6%, #ffd98a 6.4% 9%, #ff9a6b55 22%, #0000 46%),
+      linear-gradient(#231a57, #6b3a9c 24%, #d4549a 44%, #ff8f6b 56%, #ffc37a 61%, #43316f 61.4%, #1b1440);
+  }
+
+  blockquote p {
+    margin: 0;
+  }
+
+  blockquote p::before {
+    content: "Outcomes";
+    content: "Outcomes" / "";
+    display: block;
+    margin: 0.55em -0.24em 0.12em 0;
+    font-size: clamp(1.5rem, 3.2vw, 3.3rem);
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+}
+
+/* ---------- the four jobs ---------- */
+.jobs {
+  margin: 0;
+}
+
+/* ---------- the mop ---------- */
+.mop {
+  --m: clamp(300px, 46vw, 880px);
+  overflow: clip;
+  padding: 0;
+
+  h2 {
+    max-width: calc(5.6em + var(--edge) + var(--m) + var(--right));
+    padding: clamp(3.5rem, 7vw, 7.5rem) calc(var(--m) + var(--right)) clamp(2.5rem, 5vw, 5.5rem) var(--edge);
+    font-size: clamp(2.9rem, 8vw, 9rem);
+    line-height: 1;
+    --bit: 0.068em;
+  }
+
+  div {
+    padding: clamp(2rem, 3.4vw, 3.75rem) calc(var(--m) * 0.98 + var(--right)) clamp(3rem, 5vw, 5.5rem) var(--edge);
+    border-top: calc(var(--line) * 2) solid var(--ink);
+    background: #8cc3a6;
+  }
+
+  p:last-child {
+    margin: 0;
+  }
+}
+
+.mop::after { /* the artist's bucket again, closer */
+  content: "";
+  position: absolute;
+  right: max(var(--pipe) + var(--pipe-in) * 1.6, var(--edge) - 6rem);
+  bottom: calc(var(--m) * 0.03);
+  width: var(--m);
+  aspect-ratio: 1560 / 2700;
+  background:
+    url("/assets/img/bucket-sign.svg#svgView(viewBox(1690,230,1560,2700))") 0 0 / 100% 100%,
+    url("/assets/img/paint/bucket.svg") 0 0 / 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 23% 100%, 23% 89%, 15.4% 84%, 2% 56%);
+  pointer-events: none;
+}
+
+/* ---------- the basement: nobody paints down here ----------
+   The wheel is assets/js/valve.js. */
+.basement {
+  --k: calc(var(--pipe) / 40); /* one unit of the plumbing drawing */
+  display: grid;
+  align-content: space-between;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  min-height: calc(var(--k) * 960);
+  padding: clamp(3rem, 6.4vw, 7rem) var(--right) clamp(3rem, 6.4vw, 7rem) var(--edge);
+  position: relative;
+  border-top: var(--slab) solid var(--ink);
+  background:
+    url("/assets/img/paint/plumbing.svg") right calc(var(--pipe-in) - var(--k) * 40) top 0 / calc(var(--k) * 860) auto no-repeat,
+    url("/assets/img/paint/tile.svg") 0 0 / clamp(120px, 15.3vw, 220px) auto #f1f3ef;
+
+  > * {
+    max-width: min(37.5rem, 100cqw - var(--edge) - var(--pipe-in) - var(--k) * 830); /* clear of the pipe */
+  }
+
+  h2 {
+    margin-bottom: 0.34em;
+    font-size: clamp(2.9rem, 8vw, 9rem);
+    line-height: 1;
+    --bit: 0.068em;
+  }
+
+  blockquote {
+    margin: 0;
+    padding: 1.4rem 1.6rem;
+    border: 2px solid var(--ink);
+    background: #fff;
+  }
+
+  blockquote p {
+    margin: 0 0 0.5em;
+  }
+
+  blockquote p + p {
+    margin: 0;
+    font-size: 0.8em;
+  }
+
+  /* the wheel and its tag are one button */
+  button {
+    position: absolute;
+    top: calc(var(--k) * 690);
+    right: calc(var(--pipe-in) + var(--k) * 390);
+    translate: 50%;
+    padding: 0.7em 1em 0.65em;
+    border: 0;
+    border-radius: 0.2em;
+    background: var(--yellow);
+    box-shadow: 0 0 0 var(--line) var(--ink);
+    color: inherit;
+    font-size: clamp(1.2rem, 2.2vw, 2.4rem);
+    white-space: nowrap;
+    cursor: pointer;
+    --bit: 0.055em;
+  }
+
+  button::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(var(--k) * -290);
+    width: calc(var(--k) * 480);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: url("/assets/img/paint/wheel.svg") 0 0 / 100%;
+    transition: rotate 0.35s ease-out;
+  }
+
+  button:focus-visible {
+    outline-offset: calc(var(--line) + 5px);
+  }
+
+  button:hover::before {
+    rotate: 14deg;
+  }
+
+  button.turning::before {
+    rotate: 300deg;
+    transition: rotate 0.7s cubic-bezier(0.5, 0, 0.4, 1);
+  }
+}
+
+#note {
+  display: none;
+}
+
+/* ---------- tablets ----------
+   The headline moves above the drawing. The introduction stays in the gap beside the mop. */
+@media (width < 1000px) {
+  .lobby {
+    display: grid;
+    grid-template: auto auto 1fr / calc(var(--u) * 1512) calc(var(--u) * 1240) 1fr;
+    height: auto;
+    padding-bottom: calc(var(--u) * 19);
+
+    div {
+      display: contents;
+      font-size: clamp(1.0625rem, 2.15cqw, 1.35rem);
+    }
+
+    img {
+      position: static;
+      grid-area: 2 / 1 / 4 / -1;
+    }
+
+    h1 {
+      grid-area: 1 / 1 / 2 / -1;
+      margin: 0.2em var(--edge) 0.35em;
+      font-size: calc((100cqw - var(--edge) * 2) / 13.1);
+    }
+
+    p {
+      grid-area: 2 / 2;
+      width: auto;
+      margin: 0;
+    }
+
+    p + p {
+      grid-area: 3 / 2;
+      align-self: start;
+      margin-top: 1rem;
+    }
+  }
+}
+
+/* ---------- phones ---------- */
+@media (width < 700px) {
+  .lobby {
+    --w: 104cqw;
+    --x: -2cqw;
+    display: flex;
+    flex-direction: column-reverse;
+
+    div {
+      display: block;
+      position: static;
+      width: auto;
+      padding: 0 var(--edge) 1.25rem;
+      font-size: 1em;
+    }
+
+    h1 {
+      margin: 0.25em 0 0.4em;
+      font-size: calc((100cqw - var(--edge) * 2) / 7.85);
+    }
+
+    img {
+      margin-left: var(--x);
+      max-width: none;
+    }
+  }
+
+  .talk {
+    grid-template-columns: minmax(0, 1fr);
+
+    figure {
+      width: 82%;
+    }
+
+    blockquote p::before {
+      font-size: 8.2cqw;
+    }
+
+    h2 {
+      font-size: 16.2cqw;
+    }
+  }
+
+  /* bucket first, its handle up through the ceiling */
+  .mop {
+    --m: 74cqw;
+    padding-top: calc(var(--m) * 1.42);
+    background: linear-gradient(
+      var(--wall) 0 calc(var(--m) * 0.86),
+      var(--ink) 0 calc(var(--m) * 0.86 + var(--line) * 2),
+      #8cc3a6 0
+    );
+
+    h2 {
+      padding: 0 var(--right) 0.4em var(--edge);
+      font-size: 14.6cqw;
+    }
+
+    div {
+      padding: 0 var(--right) 3.5rem var(--edge);
+      border: 0;
+    }
+  }
+
+  .mop::after {
+    bottom: auto;
+    top: calc(var(--m) * -0.36);
+    right: calc(50% - var(--m) / 2 + var(--pipe) * 0.4);
+  }
+
+  /* drawn on a canvas 600 wide, whatever the phone */
+  .basement {
+    --k: calc(100cqw / 600);
+    display: block;
+    overflow: clip;
+    min-height: 0;
+    background: url("/assets/img/paint/tile.svg") 0 0 / 170px auto #f1f3ef;
+
+    > * {
+      max-width: none;
+    }
+
+    h2 {
+      font-size: 15.4cqw;
+    }
+
+    #note + p {
+      position: relative;
+      height: calc(var(--k) * 640);
+      margin: 2rem calc(var(--right) * -1) 2.5rem calc(var(--edge) * -1);
+      background: url("/assets/img/paint/plumbing-phone.svg") 0 0 / 100% auto no-repeat;
+    }
+
+    #note + p::before { /* the pipe, down from the floor above */
+      content: "";
+      position: absolute;
+      right: var(--pipe-in);
+      bottom: calc(100% - var(--k) * 122); /* meets the collar */
+      width: var(--pipe);
+      height: 100rem;
+      background: linear-gradient(90deg, var(--ink) 0 21.5%, #fff 0 78.5%, var(--ink) 0);
+    }
+
+    button {
+      top: calc(var(--k) * 500);
+      right: calc(var(--k) * 330);
+      font-size: 1.45rem;
+    }
+
+    button::before {
+      top: calc(var(--k) * -270);
+      width: calc(var(--k) * 410);
+    }
+  }
+}

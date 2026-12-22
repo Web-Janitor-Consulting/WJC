@@ -1,8 +1,87 @@
 ---
-layout: layouts/home.html
+layout: layouts/default.html
+description: Michael Bishop looks after websites and data systems for things that matter. Tampa, Florida.
 eleventyNavigation:
   key: Home
   order: 1
 ---
 
-This is the home page.
+<section class="lobby">
+  <img src="/assets/img/bucket-sign.svg" width="300" height="272" fetchpriority="high"
+    alt="A wet floor sign that says Caution: Raw HTML, next to a mop bucket labeled WWW, standing in a puddle.">
+  <div>
+    <h1>Code got cheap. Someone accountable for&nbsp;it&nbsp;didn’t.</h1>
+    <p>I’m Michael Bishop. I look after websites and data systems for things that matter. I know where
+      the pitfalls are and <a href="#valve">where the shutoff valve is</a>.</p>
+    <p><a class="plate go" href="/contact/">Let’s talk</a>
+      <a href="#rate">What it costs</a></p>
+  </div>
+</section>
+
+<section class="floor yellow tagged talk">
+  <figure>
+    <figcaption class="plate">Obligatory marketing copy</figcaption>
+    <blockquote>
+      <p>We are looking to partner with agencies and teams to improve outcomes.</p>
+    </blockquote>
+  </figure>
+  <div>
+    <h2>Real talk</h2>
+    <p>You have a mess and don’t know where to start. You are tired of putting on band-aids and bolting
+      stuff on. You don’t really want to bring someone on full time, but you need someone to help you get
+      out of the hole you are in and help right the ship.</p>
+    <p>That’s where I come in.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="slab">What a web janitor does</h2>
+  <dl class="jobs">
+    <div class="short mint">
+      <dt><a href="/services/#inspection">Inspection</a></dt>
+      <dd>I find out who has the password, what expires next and whether the backups are real.</dd>
+    </div>
+    <div class="short green">
+      <dt><a href="/services/#cleanup">Cleanup</a></dt>
+      <dd>Old plugins, half-finished redesigns, whatever the chatbot built over the weekend. Worst&nbsp;first.</dd>
+    </div>
+    <div class="short deep">
+      <dt><a href="/services/#rounds">Rounds</a></dt>
+      <dd>Once a month I check everything and fix what’s loose. The keys stay yours.</dd>
+    </div>
+    <div class="short teal">
+      <dt><a href="/services/#new-builds">New&nbsp;builds</a></dt>
+      <dd>Websites and data systems from scratch, built so someone else could take them over.</dd>
+    </div>
+  </dl>
+</section>
+
+{% include "price.html" %}
+
+<section class="floor mint tagged mop">
+  <h2>Bring the mess. I’ll&nbsp;bring the&nbsp;mop.</h2>
+  <div>
+    <p>I was an executive chef. Then I looked after more than 300 WordPress sites. Now I publish <a
+      href="https://tampamonitor.com">Tampa Monitor</a>, which turns the city’s public records into
+      something you can read. I’m used to messes.</p>
+    <p><a class="plate go" href="/contact/">Let’s talk</a></p>
+  </div>
+</section>
+
+<section class="basement" id="valve">
+  <div>
+    <h2>The shutoff valve</h2>
+    <p>This pipe carries the paint: every color, shape and letter style on the page. Turn the wheel and it
+      shuts off. The words stay, and every link still works.</p>
+    <p>Your site has one too. I’ll&nbsp;show&nbsp;you&nbsp;where&nbsp;it&nbsp;is.</p>
+    <p id="note" role="status"></p>
+    <p><button type="button" hidden>Shut off the paint</button></p>
+  </div>
+  <blockquote cite="https://are.na/editorial/miller-ukeles">
+    <p>After the revolution, who’s going to pick up the garbage on Monday morning?</p>
+    <p>Mierle Laderman Ukeles, <a href="https://are.na/editorial/miller-ukeles"><cite>Manifesto for
+      Maintenance Art 1969!</cite></a></p>
+  </blockquote>
+</section>
+
+<script type="module" src="/assets/js/valve.js"></script>

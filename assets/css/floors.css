@@ -1,0 +1,229 @@
+/* ===================================================
+   A page is a building, cut open. Three parts:
+
+   A tall floor. Anything can go in it.
+     <section class="floor yellow"> … </section>
+
+   A short floor: one big name, some words beside it.
+     <section class="short mint">
+       <h2><small>Now</small> Tampa Monitor</h2>
+       <div> <p>…</p> </div>
+     </section>
+
+   The way out, at the bottom of a page: a red one whose name is a link.
+     <section class="short red">
+       <h2><a href="/contact/">Let’s talk</a></h2>
+       <div> <p>…</p> </div>
+     </section>
+
+   A heading lettered on the slab between floors.
+     <h2 class="slab">What it costs</h2>
+
+   The colors are in variables.css: mint, green, deep, teal, yellow, red, white.
+   =================================================== */
+
+.floor,
+.short {
+  position: relative;
+  border-top: var(--slab) solid var(--ink);
+  background: var(--wall);
+  color: var(--on-wall);
+}
+
+/* The pipe runs down through every floor */
+.floor::before,
+.short::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--pipe-in) 0 auto;
+  z-index: 1;
+  width: var(--pipe);
+  background:
+    linear-gradient(90deg, var(--ink) 0 21.5%, #0000 0 78.5%, var(--ink) 0),
+    var(--in-pipe);
+}
+
+/* …and some of it is labeled */
+.tagged::before {
+  content: "Paint \2191";
+  content: "Paint \2191" / "";
+  background:
+    linear-gradient(90deg, var(--ink) 0 21.5%, #0000 0 78.5%, var(--ink) 0),
+    linear-gradient(var(--ink) 0 3px, #fff 0 calc(100% - 3px), var(--ink) 0) 50% / 100% calc(var(--pipe) * 3.1) no-repeat,
+    var(--in-pipe);
+  color: var(--ink);
+  font: 400 max(10px, var(--pipe) * 0.42) / var(--pipe) "Door Plate", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  writing-mode: vertical-rl;
+}
+
+/* ---------- tall ---------- */
+.floor {
+  padding: clamp(3.5rem, 8vw, 8.5rem) var(--right) clamp(3.5rem, 8vw, 8.5rem) var(--edge);
+}
+
+.floor > :last-child {
+  margin-bottom: 0;
+}
+
+/* The top floor of a page: its name, as big as it goes */
+.title {
+  padding-block: clamp(2rem, 4.4vw, 5rem) clamp(2rem, 4.6vw, 5.2rem);
+
+  h1 {
+    margin-top: -0.14em; /* evens out the space over the capitals */
+    font-size: clamp(4rem, 14.5vw, 16rem);
+    line-height: 0.95;
+  }
+
+  h1 + p {
+    margin-top: 0.9em;
+  }
+
+  p {
+    max-width: 34em;
+    font-size: clamp(1.25rem, 1rem + 1vw, 2.1rem);
+    line-height: 1.32;
+  }
+}
+
+/* ---------- short ---------- */
+.short {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.6rem, 3.1vw, 3.6rem) var(--right) clamp(1.6rem, 3.1vw, 3.6rem) var(--edge);
+
+  > :first-child {
+    margin-top: -0.14em; /* centers the capitals, not the line */
+    font-size: clamp(3.4rem, 8.6vw, 10rem);
+    line-height: 0.92;
+  }
+
+  > :first-child a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.07em;
+      text-underline-offset: 0.09em;
+    }
+  }
+
+  small {
+    display: block;
+    margin: 0.14em 0 0.45em;
+    font-size: clamp(1.1rem, 0.24em, 2.2rem);
+    letter-spacing: 0.15em;
+    -webkit-text-stroke: 0.06em currentColor;
+  }
+
+  > dd {
+    margin: 0;
+    font-size: clamp(1.15rem, 1rem + 0.75vw, 2.1rem);
+    text-wrap: balance;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* red is something to press */
+.short.red > :first-child {
+  margin-bottom: 0.12em; /* room for the underline */
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.09em;
+
+    &:hover {
+      text-decoration-thickness: 0.12em;
+    }
+  }
+}
+
+/* ---------- lettered on the slab ---------- */
+.slab {
+  position: relative;
+  z-index: 2; /* over the next floor's own slab, so the two make one */
+  margin-bottom: calc(var(--slab) * -1);
+  padding: 0.44em var(--right) 0.62em var(--edge);
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(1.45rem, 2.9vw, 3.2rem);
+  --bit: 0.06em;
+}
+
+/* ---------- the price ---------- */
+.price {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 clamp(2rem, 6vw, 7rem);
+  padding-block: clamp(1.6rem, 2.8vw, 3.2rem);
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin: 0;
+    font-size: clamp(1.15rem, 1rem + 0.75vw, 2.1rem);
+    line-height: 1.25;
+  }
+
+  strong {
+    margin-top: -0.14em;
+    font-size: clamp(3.4rem, 8.6vw, 10rem);
+    line-height: 0.92;
+    color: var(--red);
+  }
+}
+
+#rate {
+  scroll-margin: 30vh;
+}
+
+@media (width < 700px) {
+  .tagged::before {
+    font-size: calc(var(--pipe) * 0.46);
+  }
+
+  .title h1 {
+    font-size: 16.6cqw;
+  }
+
+  .slab {
+    font-size: 6.7cqw;
+  }
+
+  .short {
+    display: block;
+    padding-block: 1.6rem 1.7rem;
+
+    > :first-child {
+      margin-bottom: 0.2em;
+      font-size: 14.4cqw;
+    }
+  }
+
+  .short.red > :first-child {
+    margin-bottom: 0.34em;
+  }
+
+  .price {
+    display: block;
+    padding-block: 1.2rem 1.6rem;
+
+    p + p {
+      margin-top: 1.2rem;
+    }
+
+    strong {
+      font-size: 21cqw;
+    }
+  }
+}

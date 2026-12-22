@@ -1,49 +1,63 @@
 :root {
-  /* --- Ink scale — warm near-black --- */
-  --ink-950: #16181d;
-  --ink-900: #1e2127;
-  --ink-800: #2b2f37;
-  --ink-700: #3f434c;
-  --ink-500: #5f646c;
-  --ink-400: #82868e;
-  --ink-300: #b4b1a9;
-  --ink-200: #ddd9cf;
-  --ink-100: #e9e6de;
+  /* from the artist's drawing */
+  --ink: #000;
+  --red: #d2202e;
+  --yellow: #ffd60a;
 
-  /* --- Paper scale — warm ground --- */
-  --paper-0: #fffefb;
-  --paper-50: #faf8f2;
-  --paper-100: #f1ede3;
+  --line: clamp(4px, 0.6vw, 10px); /* outlines, matched to the drawing's own line */
+  --slab: clamp(14px, 2.2vw, 36px); /* the black between floors */
+  --pipe: clamp(20px, 2.8vw, 44px);
+  --pipe-in: clamp(0.6rem, 2vw, 2.25rem); /* pipe's distance from the right edge */
 
-  /* --- Caution red — pulled from the bucket-sign illustration --- */
-  --red-600: #d2202e;
-  --red-700: #ab1a25;
-  --red-800: #8c151e;
+  /* page margins. On a big monitor everything comes in to stand with the drawing. */
+  --gutter: clamp(1.25rem, 5.4vw, 6.5rem);
+  --edge: max(var(--gutter), 50vw - 52rem);
+  --right: max(var(--edge), var(--gutter) + var(--pipe) + var(--pipe-in)); /* clear of the pipe */
+}
 
-  --white: #ffffff;
+@media (width < 700px) {
+  :root {
+    --pipe: calc(100cqw / 15);
+    --pipe-in: 2.5cqw;
+    --right: calc(var(--pipe) + var(--pipe-in) + 0.9rem);
+  }
+}
 
-  /* --- Semantic aliases --- */
-  --color-text: var(--ink-700);
-  --color-heading: var(--ink-950);
-  --color-muted: var(--ink-500);
-  --color-border: var(--ink-200);
-  --color-surface: var(--paper-0);
-  --color-bg: var(--paper-50);
-  --color-accent: var(--red-600);
-  --color-accent-hover: var(--red-700);
-  --color-band: var(--ink-950);
-  --color-band-text: var(--paper-100);
-
-  /* --- Typography --- */
-  --font-base: "Inter", system-ui, -apple-system, sans-serif;
-  --font-heading: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-weight-base: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-
-  /* --- Spacing --- */
-  --rule: 2rem; /* 32px — vertical rhythm unit */
-  --radius: 6px;
-  --radius-lg: 10px;
+/* ---------- wall paint ----------
+   Put one of these on a floor. Each sets the wall, the lettering on it,
+   and what the paint looks like in the pipe going past. */
+.mint {
+  --wall: #c5dfc6;
+  --on-wall: var(--ink);
+  --in-pipe: #dcedda;
+}
+.green {
+  --wall: #8cc3a6;
+  --on-wall: var(--ink);
+  --in-pipe: #dcedda;
+}
+.deep {
+  --wall: #58a388;
+  --on-wall: var(--ink);
+  --in-pipe: #dcedda;
+}
+.teal {
+  --wall: #2f7f6b;
+  --on-wall: #fff;
+  --in-pipe: #dcedda;
+}
+.yellow {
+  --wall: var(--yellow);
+  --on-wall: var(--ink);
+  --in-pipe: #ffe768;
+}
+.red {
+  --wall: var(--red);
+  --on-wall: #fff;
+  --in-pipe: #f3b9bd;
+}
+.white {
+  --wall: #fff;
+  --on-wall: var(--ink);
+  --in-pipe: #dcedda;
 }

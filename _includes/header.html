@@ -1,15 +1,6 @@
-<div class="header-wrap">
-	<header class="mainheader">
-		<div class="site-branding">
-			{% if page.url == "/" %}
-			<h1><a href="/">{{ site.title }}</a></h1>
-			{% else %}
-			<p class="site-title"><a href="/">{{ site.title }}</a></p>
-			{% endif %}
-			<p class="site-tagline">Web development · Data systems · Technology consulting</p>
-		</div>
-		<nav class="mainnav" aria-label="Main">
-			{{ collections.all | eleventyNavigation | eleventyNavigationToHtml }}
-		</nav>
-	</header>
-</div>
+<header class="site-header">
+	<p><a class="plate" href="/">{{ site.title }}</a></p>
+	<nav aria-label="Main">
+		{% include "nav.html" %}
+	</nav>
+</header>

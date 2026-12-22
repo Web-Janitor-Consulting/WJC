@@ -1,15 +1,8 @@
-@import "remedy";
-@import "fonts";
 @import "variables";
-@import "layout";
+@import "fonts";
+@import "base";
 @import "header";
-@import "typography";
-@import "color";
-@import "animation";
-@import "pages";
+@import "floors";
+@import "home";
 @import "contact";
 @import "footer";
-
-@view-transition {
-  navigation: auto;
-}

@@ -20,3 +20,18 @@
     list-style: none;
   }
 }
+
+/* Who made what. The artist goes first, at the size of the page's own text. */
+.credits {
+  flex: 1 0 100%;
+  margin-bottom: 1rem;
+
+  p {
+    max-width: 46em;
+  }
+
+  p:first-child {
+    margin-bottom: 0.35em;
+    font-size: calc(1em / 0.85);
+  }
+}

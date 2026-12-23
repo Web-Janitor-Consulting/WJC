@@ -1,6 +1,6 @@
 // This site: its pages, and the things on them that change.
 import { expect, test } from "@playwright/test";
-import { accessible, everyPage, open, speed } from "./baseline.js";
+import { accessible, everyPage, open, speed } from "site-checks";
 
 const pages = ["/", "/about/", "/services/", "/contact/"];
 

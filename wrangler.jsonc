@@ -16,8 +16,8 @@
         "run_worker_first": true
     },
 
-    // The live domain. These sit in front of the DNS records, which still point at
-    // Netlify, so taking them out puts the old site back.
+    // The live domain. The DNS records behind these are placeholders, so without the
+    // routes there is no site.
     "routes": [
         { "pattern": "www.webjanitor.consulting/*", "zone_name": "webjanitor.consulting" },
         { "pattern": "webjanitor.consulting/*", "zone_name": "webjanitor.consulting" }

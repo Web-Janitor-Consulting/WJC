@@ -25,14 +25,15 @@ npm run build      # Outputs to _site/
 ```sh
 nvm use
 npm install
-npm run build
-npm run deploy     # wrangler deploy
+npm run deploy
 ```
 
-`npm run deploy` publishes to https://www.webjanitor.consulting. The `routes` in
-`wrangler.jsonc` are what put the Worker on the domain. To try a build first,
-`npx wrangler versions upload` gives it a preview URL and leaves the live site
-alone.
+`npm run deploy` builds a fresh copy, runs the [checks](checks/README.md) on it, and publishes
+that copy to https://www.webjanitor.consulting if everything passes. The dev server can stay
+running. The `routes` in `wrangler.jsonc` are what put the Worker on the domain.
+
+To try a build first, `npm run check:build && npx wrangler versions upload --assets .check/site`
+gives it a preview URL and leaves the live site alone.
 
 ### Contact form
 

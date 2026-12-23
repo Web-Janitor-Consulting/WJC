@@ -15,7 +15,10 @@
         "prod:css": "postcss assets/css/index.css -m -o _site/assets/css/main.css",
         "prod:11ty": "eleventy",
         "build": "run-s dev:clean prod",
-        "deploy": "wrangler deploy"
+        "check:build": "rm -rf .check && postcss assets/css/index.css -m -o .check/site/assets/css/main.css && eleventy --output=.check/site --quiet",
+        "check": "npm run check:build && playwright test -c checks",
+        "check:live": "BASE_URL=https://www.webjanitor.consulting playwright test -c checks --grep-invert @speed",
+        "deploy": "npm run check && wrangler deploy --assets .check/site"
     },
     "repository": {
         "type": "git",
@@ -34,9 +37,12 @@
         "@11ty/eleventy-img": "^6.0.4",
         "@11ty/eleventy-navigation": "^1.0.4",
         "@11ty/eleventy-plugin-rss": "^2.0.4",
+        "@axe-core/playwright": "^4.14.1",
+        "@playwright/test": "^1.66.1",
         "cssnano": "^7.1.1",
         "dotenv": "^17.2.2",
         "eleventy-plugin-metagen": "^1.8.3",
+        "lighthouse": "^13.9.1",
         "markdown-it": "^14.1.0",
         "markdown-it-footnote": "^4.0.0",
         "npm-run-all": "^4.1.5",

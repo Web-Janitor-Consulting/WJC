@@ -35,6 +35,12 @@
     line-height: 0.95;
   }
 
+  @media (width < 600px) {
+    h1 {
+      width: min-content; /* a word a line, whichever font is showing */
+    }
+  }
+
   p {
     max-width: 34em;
     margin: 0.9em 0 0;

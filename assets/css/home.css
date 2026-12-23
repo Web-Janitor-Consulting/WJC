@@ -264,8 +264,9 @@
   }
 }
 
+/* Empty until the paint goes off. Not hidden, or a screen reader wouldn't be listening to it yet. */
 #note {
-  display: none;
+  margin: 0;
 }
 
 /* ---------- tablets ----------

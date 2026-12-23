@@ -1,6 +1,8 @@
 // The shutoff valve, in the basement of the home page. The words and the drawing are the HTML;
 // everything else is the site's one stylesheet, so turning the wheel turns that off.
-const paint = document.querySelector('link[href*="/css/main.css"]')?.sheet;
+const link = document.querySelector('link[href*="/css/main.css"]');
+if (link && !link.sheet) await new Promise((done) => link.addEventListener("load", done)); // Safari doesn't wait for it
+const paint = link?.sheet;
 const valve = document.querySelector("#valve button");
 const note = document.getElementById("note");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");

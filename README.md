@@ -40,7 +40,7 @@ alone.
 `send_email` binding. There is no API key. The domain has to be turned on once:
 
 ```sh
-npx wrangler email sending enable webjanitor.consulting
+cf email-sending subdomains create -z webjanitor.consulting --name webjanitor.consulting
 ```
 
 That adds its records under `cf-bounce.webjanitor.consulting`. The domain's own

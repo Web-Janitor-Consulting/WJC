@@ -1,2 +1,6 @@
 /*
   Strict-Transport-Security: max-age=31536000
+
+# Fonts never change under the same name. Give a new version a new file name.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

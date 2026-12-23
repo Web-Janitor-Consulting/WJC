@@ -16,6 +16,10 @@ export default {
             return handleContact(request, env);
         }
 
+        if (url.pathname === "/contact/" && url.searchParams.has("sent")) {
+            return contactPage(request, env, { sent: true });
+        }
+
         return env.ASSETS.fetch(request);
     },
 };
@@ -25,12 +29,12 @@ async function handleContact(request, env) {
     try {
         data = await request.formData();
     } catch {
-        return backToForm("error");
+        return contactPage(request, env, { status: 400 });
     }
 
     // Honeypot: only a bot fills this in. Let it think it worked.
     if (data.get("bot-field")) {
-        return backToForm("sent");
+        return thanks();
     }
 
     const name = oneLine(data.get("name")).slice(0, 200);
@@ -38,7 +42,7 @@ async function handleContact(request, env) {
     const message = String(data.get("message") || "").trim().slice(0, 20000);
 
     if (!name || !message || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
-        return backToForm("error");
+        return contactPage(request, env, { status: 422, name, email, message });
     }
 
     // Only say it was sent if it was.
@@ -52,17 +56,47 @@ async function handleContact(request, env) {
         });
     } catch (err) {
         console.error("[contact] not sent:", err.code, err.message);
-        return backToForm("error");
+        return contactPage(request, env, { status: 500, name, email, message });
     }
 
-    return backToForm("sent");
+    return thanks();
 }
 
 function oneLine(value) {
     return String(value || "").replace(/\s+/g, " ").trim();
 }
 
-// contact.html shows a message for ?sent=1 and for ?error=1
-function backToForm(result) {
-    return new Response(null, { status: 303, headers: { Location: `/contact/?${result}=1` } });
+// A redirect, so reloading the page can't send the message twice.
+function thanks() {
+    return new Response(null, { status: 303, headers: { Location: "/contact/?sent=1" } });
+}
+
+// The contact page with the result showing. If it didn't send, what they typed is still in the form.
+// Done here instead of in the browser, so it works without JavaScript.
+async function contactPage(request, env, { sent = false, status = 200, name = "", email = "", message = "" }) {
+    const page = await env.ASSETS.fetch(new URL("/contact/", request.url));
+    const headers = new Headers(page.headers);
+    headers.set("Cache-Control", "no-store");
+    headers.delete("ETag");
+
+    const rewriter = new HTMLRewriter()
+        .on("title", { element: (el) => el.prepend(sent ? "Sent: " : "Not sent: ") })
+        .on(sent ? "#contact-thanks" : "#contact-error", {
+            element(el) {
+                el.removeAttribute("hidden");
+                el.setAttribute("tabindex", "-1");
+                el.setAttribute("autofocus", "");
+            },
+        });
+
+    if (sent) {
+        rewriter.on(".contact-form", { element: (el) => el.setAttribute("hidden", "") });
+    } else {
+        rewriter
+            .on("#name", { element: (el) => el.setAttribute("value", name) })
+            .on("#email", { element: (el) => el.setAttribute("value", email) })
+            .on("#message", { element: (el) => el.setInnerContent(message) });
+    }
+
+    return rewriter.transform(new Response(page.body, { status, headers }));
 }

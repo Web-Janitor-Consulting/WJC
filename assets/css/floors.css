@@ -52,7 +52,7 @@
     linear-gradient(var(--ink) 0 3px, #fff 0 calc(100% - 3px), var(--ink) 0) 50% / 100% calc(var(--pipe) * 3.1) no-repeat,
     var(--in-pipe);
   color: var(--ink);
-  font: 400 max(10px, var(--pipe) * 0.42) / var(--pipe) "Door Plate", sans-serif;
+  font: 400 max(10px, var(--pipe) * 0.42) / var(--pipe) var(--door-plate);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: center;

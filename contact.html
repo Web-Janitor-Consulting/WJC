@@ -22,17 +22,17 @@ eleventyNavigation:
 
     <form class="contact-form" method="POST" action="/api/contact">
         <p class="hidden" aria-hidden="true">
-            <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            <label>Don't fill this out: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
         </p>
 
         <div class="form-field">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" required />
+            <input type="text" id="name" name="name" autocomplete="name" required />
         </div>
 
         <div class="form-field">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <input type="email" id="email" name="email" autocomplete="email" pattern="[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+" title="Like name@example.com" required />
         </div>
 
         <div class="form-field">
@@ -45,15 +45,3 @@ eleventyNavigation:
         </div>
     </form>
 </section>
-
-<script>
-(function () {
-    var p = new URLSearchParams(location.search);
-    if (p.get('sent') === '1') {
-        document.getElementById('contact-thanks').hidden = false;
-        document.querySelector('.contact-form').hidden = true;
-    } else if (p.get('error') === '1') {
-        document.getElementById('contact-error').hidden = false;
-    }
-}());
-</script>

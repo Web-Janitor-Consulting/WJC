@@ -21,7 +21,7 @@ body {
   margin: 0;
   container-type: inline-size;
   color: var(--ink);
-  font: 500 clamp(1.125rem, 0.96rem + 0.6vw, 1.5rem) / 1.42 "Park", system-ui, sans-serif;
+  font: 500 clamp(1.125rem, 0.96rem + 0.6vw, 1.5rem) / 1.42 var(--park);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -74,7 +74,7 @@ button,
 figcaption,
 .plate,
 .site-header a {
-  font-family: "Door Plate", "Arial Narrow", sans-serif;
+  font-family: var(--door-plate);
   font-weight: 400;
   font-synthesis: none;
   text-transform: uppercase;

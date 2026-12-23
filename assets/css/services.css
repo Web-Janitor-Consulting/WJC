@@ -60,7 +60,7 @@
   li::before {
     content: counter(chapter);
     min-width: 0.8em;
-    font-family: "Door Plate", sans-serif;
+    font-family: var(--door-plate);
     -webkit-text-stroke: 0.05em;
   }
 }

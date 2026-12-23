@@ -13,3 +13,37 @@
   font-display: swap;
   src: url("/assets/fonts/national-park-medium.woff2") format("woff2");
 }
+
+/* What shows until those two arrive: the phone or computer's own font, sized so the words
+   take up the same room and the page doesn't jump. Measured on this site's text. */
+@font-face {
+  font-family: "Door Plate Arial";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 79.8%;
+  ascent-override: 156.3%;
+  descent-override: 46.5%;
+}
+
+@font-face {
+  font-family: "Door Plate Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 85.8%;
+  ascent-override: 145.4%;
+  descent-override: 43.3%;
+}
+
+@font-face {
+  font-family: "Park Arial";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 102.4%;
+  ascent-override: 100.6%;
+  descent-override: 29.3%;
+}
+
+@font-face {
+  font-family: "Park Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 102.7%;
+  ascent-override: 100.3%;
+  descent-override: 29.2%;
+}

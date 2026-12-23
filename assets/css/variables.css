@@ -4,6 +4,9 @@
   --red: #d2202e;
   --yellow: #ffd60a;
 
+  --door-plate: "Door Plate", "Door Plate Arial", "Door Plate Roboto", sans-serif;
+  --park: "Park", "Park Arial", "Park Roboto", system-ui, sans-serif;
+
   --line: clamp(4px, 0.6vw, 10px); /* outlines, matched to the drawing's own line */
   --slab: clamp(14px, 2.2vw, 36px); /* the black between floors */
   --pipe: clamp(20px, 2.8vw, 44px);

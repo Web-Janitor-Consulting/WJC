@@ -46,6 +46,9 @@ cf email-sending subdomains create -z webjanitor.consulting --name webjanitor.co
 That adds its records under `cf-bounce.webjanitor.consulting`. The domain's own
 mail stays with Fastmail.
 
+If a message doesn't send, the Worker returns the contact page with the error
+showing and everything they typed still in the form. It works without JavaScript.
+
 ### Cloudflare Workers Builds (recommended CI)
 
 Connect the repo in the Cloudflare dashboard under **Workers & Pages → Create →

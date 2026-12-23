@@ -69,6 +69,12 @@
   border-color: var(--red);
 }
 
+/* Focus lands here so a screen reader starts with the result. There's nothing to press, so no ring. */
+.contact-thanks:focus,
+.contact-error:focus {
+  outline: none;
+}
+
 .contact-form .hidden {
   display: none;
 }

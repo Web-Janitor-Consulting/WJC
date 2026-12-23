@@ -14,6 +14,12 @@ The checks every page has to pass come from
 [site-checks](https://github.com/Web-Janitor-Consulting/site-checks), at the version in
 `package.json`. Its README says what they are, how to run one at a time, and how to change them.
 
+To move to a new version, npm needs a flag:
+
+```sh
+npm i -D --allow-git=all github:Web-Janitor-Consulting/site-checks#v1.0.1
+```
+
 `site.spec.js` has what only this site needs:
 
 - the list of pages

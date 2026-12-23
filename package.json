@@ -52,7 +52,7 @@
         "postcss-import": "^16.1.1",
         "postcss-nested": "^7.0.2",
         "postcss-preset-env": "^10.3.1",
-        "site-checks": "github:Web-Janitor-Consulting/site-checks#v1.0.0",
+        "site-checks": "github:Web-Janitor-Consulting/site-checks#v1.0.1",
         "wrangler": "^4.0.0"
     },
     "dependencies": {

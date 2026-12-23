@@ -1,5 +1,6 @@
 const HOST = "www.webjanitor.consulting";
 const BARE = "webjanitor.consulting";
+const TOO_FAST = 3000; // milliseconds. Nobody fills in the contact form this quickly.
 
 export default {
     async fetch(request, env) {
@@ -16,8 +17,10 @@ export default {
             return handleContact(request, env);
         }
 
-        if (url.pathname === "/contact/" && url.searchParams.has("sent")) {
-            return contactPage(request, env, { sent: true });
+        if (url.pathname === "/contact/") {
+            return url.searchParams.has("sent")
+                ? contactPage(request, env, { sent: true })
+                : stampTime(new HTMLRewriter()).transform(await env.ASSETS.fetch(request));
         }
 
         return env.ASSETS.fetch(request);
@@ -40,6 +43,13 @@ async function handleContact(request, env) {
     const name = oneLine(data.get("name")).slice(0, 200);
     const email = oneLine(data.get("email"));
     const message = String(data.get("message") || "").trim().slice(0, 20000);
+
+    // Bots send the form about a second after loading it. Say it didn't send, in case it was a person.
+    const loaded = Number(data.get("loaded"));
+    if (!loaded || Date.now() - loaded < TOO_FAST) {
+        console.log("[contact] turned away:", loaded ? `sent after ${Date.now() - loaded}ms` : "no load time");
+        return contactPage(request, env, { status: 422, name, email, message });
+    }
 
     if (!name || !message || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
         return contactPage(request, env, { status: 422, name, email, message });
@@ -66,6 +76,11 @@ function oneLine(value) {
     return String(value || "").replace(/\s+/g, " ").trim();
 }
 
+// Puts the time the page was loaded in the form, so handleContact can tell how long it took.
+function stampTime(rewriter) {
+    return rewriter.on("#loaded", { element: (el) => el.setAttribute("value", String(Date.now())) });
+}
+
 // A redirect, so reloading the page can't send the message twice.
 function thanks() {
     return new Response(null, { status: 303, headers: { Location: "/contact/?sent=1" } });
@@ -90,9 +105,10 @@ async function contactPage(request, env, { sent = false, status = 200, name = ""
         });
 
     if (sent) {
-        rewriter.on(".contact-form", { element: (el) => el.setAttribute("hidden", "") });
+        // Taken out, not hidden: a bot that finds the form here sends it again.
+        rewriter.on(".contact-form", { element: (el) => el.remove() });
     } else {
-        rewriter
+        stampTime(rewriter)
             .on("#name", { element: (el) => el.setAttribute("value", name) })
             .on("#email", { element: (el) => el.setAttribute("value", email) })
             .on("#message", { element: (el) => el.setInnerContent(message) });

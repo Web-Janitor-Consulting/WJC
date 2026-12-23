@@ -50,6 +50,10 @@ mail stays with Fastmail.
 If a message doesn't send, the Worker returns the contact page with the error
 showing and everything they typed still in the form. It works without JavaScript.
 
+Two things keep spam out. A hidden field catches bots that fill in everything. The
+Worker also puts the time the page was loaded in the form, and turns away anything
+sent within three seconds. Only the second kind shows in the logs, as `[contact] turned away`.
+
 ### Cloudflare Workers Builds (recommended CI)
 
 Connect the repo in the Cloudflare dashboard under **Workers & Pages → Create →

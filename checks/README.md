@@ -24,7 +24,7 @@ npm i -D --allow-git=all github:Web-Janitor-Consulting/site-checks#v1.0.1
 
 - the list of pages
 - the speed limits, set just above what the pages score now
-- the contact form sending and failing, with and without JavaScript
+- the contact form sending, failing and turning away bots, with and without JavaScript
 - the shutoff valve
 
 Before a big change, also go through the contact form with VoiceOver on a real phone. Nothing

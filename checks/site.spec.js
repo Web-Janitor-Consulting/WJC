@@ -22,7 +22,7 @@ for (const javaScriptEnabled of [true, false]) {
       await fillIn(page, { email: "pat@example.com" });
       await expect(page).toHaveTitle(/^Sent: /);
       await expect(page.locator("#contact-thanks")).toBeFocused();
-      await expect(page.locator("form")).toBeHidden();
+      await expect(page.locator("form")).toHaveCount(0);
       if (javaScriptEnabled) await accessible(page);
     });
 
@@ -35,12 +35,21 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page.getByLabel("What’s going on?")).toHaveValue("</textarea><b>It broke.</b>");
       if (javaScriptEnabled) await accessible(page);
     });
+
+    test("turns away a message sent too fast to be a person", async ({ page }) => {
+      test.skip(!!process.env.BASE_URL, "would send a real email if it broke");
+      await fillIn(page, { email: "pat@example.com", tooFast: true });
+      await expect(page).toHaveTitle(/^Not sent: /);
+      await expect(page.getByLabel("Email")).toHaveValue("pat@example.com");
+    });
   });
 }
 
-async function fillIn(page, { email }) {
+async function fillIn(page, { email, tooFast = false }) {
   await page.goto("/contact/");
   await page.locator("form").evaluate((form) => { form.noValidate = true; }); // get past the browser, to the Worker
+  // Tests fill in the form as fast as a bot, so move the load time.
+  await page.locator("#loaded").evaluate((field, ms) => { field.value = Date.now() - ms; }, tooFast ? 0 : 60000);
   await page.getByLabel("Name").fill('"><b>Pat</b>');
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("What’s going on?").fill("</textarea><b>It broke.</b>");

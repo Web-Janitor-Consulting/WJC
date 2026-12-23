@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facebook cover</title>
+    <style>
+        /* The Facebook cover: laid out at 820x461. Screenshot this page at 2x to make
+           assets/img/facebook-cover-1640x922.png.
+
+           It's 16:9 so nothing is ever cut off the sides. Facebook cuts the top and bottom
+           instead, down to 820x304 at the tightest, so everything that matters is in that middle
+           band. The profile picture covers part of the lower left, so nothing goes there.
+
+           All the ink is Chris Preston's drawing, _includes/logo.html. --k is one unit of that
+           drawing. The flat color goes behind it. */
+        @font-face {
+            font-family: "Door Plate";
+            src: url("/assets/fonts/routed-gothic-narrow.woff2") format("woff2");
+        }
+
+        html,
+        body {
+            width: 820px;
+            height: 461px;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            --k: 0.46px;
+            position: relative;
+            background: linear-gradient(#c5dfc6 0 304px, #000 0 308px, #2f7f6b 0);
+        }
+
+        .art {
+            position: absolute;
+            left: calc(var(--k) * -874 + 764px);
+            top: calc(var(--k) * -145 + 84px);
+        }
+
+        .art > * {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .art svg {
+            width: calc(var(--k) * 1000);
+            height: calc(var(--k) * 1000);
+        }
+
+        /* the paint was made for assets/img/bucket-sign.svg, the same drawing at another size */
+        .art img {
+            left: calc(var(--k) * 105);
+            top: calc(var(--k) * 130);
+            width: calc(var(--k) * 800);
+        }
+
+        /* the letters, and the </> on the sign */
+        #Web-Janitor-Fill,
+        #path76,
+        #path107,
+        #path108,
+        #path109 {
+            fill: #d2202e;
+        }
+
+        p {
+            position: absolute;
+            left: 56px;
+            top: 80px;
+            margin: 0;
+            font: 49px/1.06 "Door Plate", sans-serif;
+            letter-spacing: 0.045em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            -webkit-text-stroke: 0.07em currentColor;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="art">
+        <img src="/assets/img/paint/sign-and-bucket.svg" alt="">
+        {% include "logo.html" %}
+    </div>
+    <p>Bring<br>the mess.<br>I’ll bring<br>the mop.</p>
+</body>
+
+</html>

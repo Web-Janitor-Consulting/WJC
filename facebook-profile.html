@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Facebook profile picture</title>
+    <style>
+        /* The Facebook profile picture: laid out at 540x540, and Facebook cuts it to a circle.
+           Screenshot this page at 2x to make assets/img/facebook-profile-1080.png.
+
+           It's the sign from Chris Preston's drawing, _includes/logo.html, without the rest.
+           --k is one unit of that drawing. The flat color goes behind it. */
+        html,
+        body {
+            width: 540px;
+            height: 540px;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            --k: 0.81px;
+            position: relative;
+            background: linear-gradient(#c5dfc6 0 421px, #000 0 427px, #2f7f6b 0);
+        }
+
+        .art {
+            position: absolute;
+            left: calc(var(--k) * -335 + 270px);
+            top: calc(var(--k) * -438 + 270px);
+        }
+
+        .art > * {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .art svg {
+            width: calc(var(--k) * 1000);
+            height: calc(var(--k) * 1000);
+        }
+
+        /* the paint was made for assets/img/bucket-sign.svg, the same drawing at another size */
+        .art img {
+            left: calc(var(--k) * 105);
+            top: calc(var(--k) * 130);
+            width: calc(var(--k) * 800);
+        }
+
+        /* the letters, and the </> on the sign */
+        #Web-Janitor-Fill,
+        #path76,
+        #path107,
+        #path108,
+        #path109 {
+            fill: #d2202e;
+        }
+
+        /* only the sign */
+        #Consulting,
+        #Puddle,
+        #Web-Janitor-Fill,
+        #Web-Janitor-Drop,
+        #Bucket {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="art">
+        <img src="/assets/img/paint/sign.svg" alt="">
+        {% include "logo.html" %}
+    </div>
+</body>
+
+</html>
